@@ -20,7 +20,7 @@ pipeline {
 
                 docker run -d -p 5000:5000 \
                 --restart unless-stopped \
-                --env-file /opt/serverpulse/.env
+                --env-file /opt/serverpulse/.env \
                 --name serverpulse-backend \
                 serverpulse-backend
                 '''
