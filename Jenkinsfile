@@ -15,13 +15,13 @@ pipeline {
         stage('Restart Container') {
             steps {
                 sh '''
-                docker stop serverpulse-api || true
-                docker rm serverpulse-api || true
+                docker stop serverpulse-backend || true
+                docker rm serverpulse-backend || true
 
                 docker run -d -p 5000:5000 \
                 --restart unless-stopped \
-                --name serverpulse-api \
-                --env-file /opt/serverpulse/.env \
+                --env-file /root/ServerPulse/serverpulse-backend/.env \
+                --name serverpulse-backend \
                 serverpulse-backend
                 '''
             }
